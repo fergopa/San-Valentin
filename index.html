@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín?</title>
+    <style>
+        :root {
+            --pink-bg: #f9cbd3;
+            --card-bg: #fce4ec;
+            --btn-si: #ffffff;
+            --btn-no: #f0f0f0;
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--pink-bg);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* Contenedor chiquito del video */
+        .card {
+            background-color: var(--card-bg);
+            width: 350px;
+            padding: 30px;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .sub-header {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 25px;
+        }
+
+        .question-box {
+            background-color: white;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            height: 60px; /* Espacio para que el botón crezca */
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        #siBtn {
+            background-color: white;
+            color: black;
+            padding: 12px 30px;
+            border-radius: 20px;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        #noBtn {
+            background-color: #eeeeee;
+            color: #999;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /* Estilo para el mensaje final */
+        #mensajeFinal {
+            display: none;
+            font-weight: bold;
+            color: #d81b60;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="header-text">Hey osita 💌</div>
+        <div class="sub-header">te tengo una pregunta...</div>
+
+        <div class="question-box">
+            ¿Quieres ser mi San Valentín?
+            💗🐻
+        </div>
+
+        <div class="btn-container">
+            <button id="siBtn">Sí 💗</button>
+            <button id="noBtn">No</button>
+        </div>
+
+        <div id="mensajeFinal">
+            ¡SÍ! El mejor San Valentín.😻
+        </div>
+    </div>
+
+    <script>
+        const siBtn = document.getElementById('siBtn');
+        const noBtn = document.getElementById('noBtn');
+        const mensajeFinal = document.getElementById('mensajeFinal');
+        let intentos = 0;
+
+        const frasesNo = ["No", "¿Segura?", "Piénsalo...", "¡Oye!", "Ni un poquito?", "por que noo"];
+
+        noBtn.addEventListener('mouseover', () => {
+            intentos++;
+            
+            // Mover el botón "No" a un lugar aleatorio dentro de la pantalla
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // Cambiar el texto del botón NO
+            noBtn.innerText = frasesNo[intentos % frasesNo.length];
+
+            // Hacer el botón SÍ más grande y cambiar su texto como en el video
+            let fontSize = 16 + (intentos * 4);
+            siBtn.style.fontSize = fontSize + 'px';
+            siBtn.innerText = "Dale, sííí!!";
+        });
+
+        siBtn.addEventListener('click', () => {
+            document.querySelector('.btn-container').style.display = 'none';
+            document.querySelector('.question-box').innerText = "¡SÍ! El mejor San Valentín.";
+            mensajeFinal.style.display = 'block';
+            noBtn.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
